@@ -1,10 +1,21 @@
 
-/* =================================
+/* =========================================
    NAIROBI HOT COMPANIONS
-   MAIN WEBSITE STYLES
-================================= */
+   BLACK & CRIMSON LUXURY DESIGN
+========================================= */
 
-/* 1. GLOBAL SETTINGS */
+:root {
+    --background: #050505;
+    --surface: #101010;
+    --surface-light: #171313;
+    --red: #b00020;
+    --bright-red: #e00025;
+    --dark-red: #430b16;
+    --gold: #c5a15b;
+    --white: #f2e8dc;
+    --muted: #aaa19a;
+    --border: rgba(176, 0, 32, 0.38);
+}
 
 * {
     margin: 0;
@@ -12,398 +23,478 @@
     box-sizing: border-box;
 }
 
-:root {
-    --background: #061b12;
-    --dark-green: #092719;
-    --emerald: #087849;
-    --bright-green: #13b879;
-    --gold: #d9b568;
-    --white: #f5f5f0;
-    --muted: #a9b5ad;
-    --border: rgba(217, 181, 104, 0.22);
-}
-
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: var(--background);
     color: var(--white);
     line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
 }
 
+/* =========================================
+   SUBTLE FLORAL BACKGROUND
+========================================= */
 
-/* 2. HEADER */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 340px;
+    height: 420px;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.15;
+    background:
+        radial-gradient(ellipse at 50% 20%, #8d0019 0 8%, transparent 9%),
+        radial-gradient(ellipse at 35% 30%, #aa001f 0 12%, transparent 13%),
+        radial-gradient(ellipse at 65% 30%, #a00020 0 12%, transparent 13%),
+        radial-gradient(ellipse at 50% 42%, #690012 0 17%, transparent 18%),
+        radial-gradient(ellipse at 50% 55%, #39000c 0 22%, transparent 23%),
+        radial-gradient(ellipse at 30% 65%, #40100d 0 10%, transparent 11%);
+    filter: blur(2px);
+}
+
+body::before {
+    top: 70px;
+    left: -150px;
+    transform: rotate(-25deg);
+}
+
+body::after {
+    top: 260px;
+    right: -160px;
+    transform: rotate(25deg);
+}
+
+/* =========================================
+   HEADER
+========================================= */
 
 .header {
-    min-height: 95px;
-    padding: 20px 5%;
+    min-height: 90px;
+    padding: 15px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-    background: #04140d;
-    border-bottom: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.96);
+    border-bottom: 1px solid rgba(197, 161, 91, 0.4);
+    position: relative;
+    z-index: 10;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 12px;
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 .crown {
-    color: var(--gold);
     font-size: 42px;
-}
-
-.logo h1 {
-    font-family: Georgia, serif;
-    font-size: 22px;
-    line-height: 1.2;
     color: var(--gold);
-}
-
-.logo small {
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: 2px;
 }
 
 .navigation {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 35px;
 }
 
-.navigation a,
-.account-buttons a {
-    text-decoration: none;
+.navigation a {
     color: var(--white);
-    font-size: 14px;
+    text-decoration: none;
+    font-size: 16px;
     transition: 0.3s;
 }
 
 .navigation a:hover {
-    color: var(--gold);
+    color: var(--bright-red);
 }
 
 .account-buttons {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
+}
+
+.login,
+.join {
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .login {
-    padding: 9px 14px;
+    color: var(--white);
+    border: 1px solid var(--red);
 }
 
 .join {
-    padding: 10px 20px;
-    border: 1px solid var(--gold);
-    border-radius: 25px;
-    color: var(--gold) !important;
+    background: linear-gradient(135deg, #d00025, #760014);
+    color: white;
+    border: 1px solid var(--red);
 }
 
+.login:hover,
 .join:hover {
-    background: var(--gold);
-    color: var(--background) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(224, 0, 37, 0.3);
 }
 
-
-/* 3. HERO SECTION */
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
-    min-height: 480px;
-    padding: 90px 7%;
+    min-height: 390px;
+    padding: 65px 20px 45px;
     display: flex;
+    justify-content: center;
     align-items: center;
+    text-align: center;
+    position: relative;
     background:
         radial-gradient(
-            ellipse at 80% 40%,
-            rgba(13, 105, 61, 0.35),
-            transparent 55%
-        ),
-        linear-gradient(
-            120deg,
-            #061b12,
-            #0b3020
+            ellipse at center,
+            rgba(95, 0, 17, 0.18),
+            transparent 65%
         );
-    border-bottom: 1px solid var(--border);
 }
 
 .hero-content {
-    max-width: 850px;
+    width: 100%;
+    max-width: 950px;
+    position: relative;
+    z-index: 1;
 }
 
 .eyebrow {
-    color: var(--bright-green);
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: bold;
+    display: inline-block;
+    padding: 8px 22px;
+    border: 1px solid var(--red);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
     margin-bottom: 18px;
 }
 
-.hero h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.12;
-    margin-bottom: 20px;
+.hero h1 {
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 18px;
 }
 
-.hero h2 span {
-    color: var(--gold);
+.hero h1 span {
+    color: var(--bright-red);
 }
 
-.hero-description {
+.hero p {
     color: var(--muted);
-    font-size: 17px;
-    max-width: 580px;
-    margin-bottom: 30px;
+    font-size: 18px;
+    margin-bottom: 25px;
 }
 
-
-/* 4. SEARCH AREA */
+/* =========================================
+   SEARCH
+========================================= */
 
 .search-area {
+    max-width: 750px;
+    margin: 25px auto;
     display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 760px;
-    padding: 8px;
-    background: #102c1e;
-    border: 1px solid rgba(255,255,255,0.2);
+    background: #111;
+    border: 1px solid #50302b;
     border-radius: 12px;
+    overflow: hidden;
 }
 
 .search-area input,
 .search-area select {
+    flex: 1;
     min-width: 0;
-    padding: 13px;
+    padding: 17px;
     background: transparent;
+    color: var(--white);
     border: none;
     outline: none;
-    color: var(--white);
-    font-size: 14px;
+    font-family: inherit;
+    font-size: 15px;
 }
 
-.search-area input {
-    flex: 2;
-}
-
-.search-area select {
-    flex: 1;
-}
-
-.search-area select option {
-    background: var(--dark-green);
+.search-area input::placeholder {
+    color: #888;
 }
 
 .search-area button {
-    padding: 13px 25px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #df002b, #850016);
+    color: white;
     border: none;
-    border-radius: 8px;
-    background: var(--bright-green);
-    color: #03150c;
-    font-weight: bold;
     cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 16px;
     transition: 0.3s;
 }
 
 .search-area button:hover {
-    background: var(--gold);
+    background: #ed0030;
 }
 
-.age-notice {
-    margin-top: 22px;
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-
-/* 5. TRUST SECTION */
+/* =========================================
+   TRUST SECTION
+========================================= */
 
 .trust-section {
+    padding: 25px 5%;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    padding: 35px 7%;
-    background: #081f15;
-    border-bottom: 1px solid var(--border);
+    gap: 18px;
 }
 
 .trust-item {
+    padding: 22px 15px;
+    background: linear-gradient(145deg, #151111, #080808);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     text-align: center;
+    transition: 0.3s;
 }
 
-.trust-item span {
-    display: block;
-    color: var(--gold);
-    font-size: 27px;
-    margin-bottom: 8px;
+.trust-item:hover {
+    border-color: var(--bright-red);
+    transform: translateY(-4px);
 }
 
 .trust-item h3 {
-    font-family: Georgia, serif;
     color: var(--gold);
-    font-size: 17px;
+    font-size: 18px;
+    margin-bottom: 5px;
 }
 
 .trust-item p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
-
-/* 6. FEATURED PROFILES */
+/* =========================================
+   FEATURED PROFILES
+========================================= */
 
 .featured-section {
-    padding: 75px 7%;
+    padding: 45px 5% 65px;
+    position: relative;
 }
 
 .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
+    text-align: center;
+    color: var(--white);
+    font-size: 34px;
     margin-bottom: 30px;
 }
 
-.section-heading h2 {
-    font-family: Georgia, serif;
-    color: var(--gold);
-    font-size: 36px;
-}
-
-.section-heading p {
-    color: var(--muted);
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 85px;
+    height: 3px;
+    background: var(--bright-red);
+    margin: 12px auto;
 }
 
 .view-all {
+    display: block;
+    text-align: right;
+    color: var(--bright-red);
     text-decoration: none;
-    color: var(--bright-green);
-    border: 1px solid var(--bright-green);
-    padding: 10px 20px;
-    border-radius: 25px;
-    transition: 0.3s;
-}
-
-.view-all:hover {
-    background: var(--bright-green);
-    color: #03150c;
+    margin-bottom: 18px;
 }
 
 .profile-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .profile-card {
-    background: var(--dark-green);
+    display: flex;
+    gap: 18px;
+    padding: 12px;
+    background: linear-gradient(145deg, #171313, #080808);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 13px;
     overflow: hidden;
     transition: 0.3s;
 }
 
 .profile-card:hover {
     transform: translateY(-5px);
-    border-color: var(--gold);
+    border-color: var(--bright-red);
+    box-shadow: 0 8px 25px rgba(176, 0, 32, 0.12);
 }
 
 .profile-placeholder {
-    height: 280px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(
-        145deg,
-        #153c28,
-        #08190f
-    );
-    color: var(--muted);
-    font-size: 14px;
+    flex: 0 0 38%;
+    min-height: 180px;
+    border-radius: 9px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(176, 0, 32, 0.35),
+            #100909
+        );
+}
+
+.profile-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9px;
 }
 
 .profile-info {
-    padding: 18px;
+    flex: 1;
+    min-width: 0;
+    padding: 8px 3px;
 }
 
 .profile-info h3 {
-    color: var(--gold);
-    font-family: Georgia, serif;
+    color: var(--white);
     font-size: 21px;
+    margin-bottom: 8px;
 }
 
 .profile-info p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
+    margin-bottom: 8px;
 }
 
-.profile-info span {
-    color: var(--bright-green);
-    font-size: 12px;
+.profile-info a {
+    display: inline-block;
+    padding: 9px 17px;
+    background: linear-gradient(135deg, #d00025, #800015);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 8px;
 }
 
+.profile-info a:hover {
+    background: var(--bright-red);
+}
 
-/* 7. FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 .footer {
-    padding: 50px 7%;
-    text-align: center;
-    background: #03130b;
-    border-top: 1px solid var(--border);
+    padding: 35px 5% 15px;
+    background: #030303;
+    border-top: 1px solid rgba(197, 161, 91, 0.4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-.footer h2 {
-    font-family: Georgia, serif;
-    color: var(--gold);
-    margin-bottom: 12px;
+.footer-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--bright-red);
 }
 
 .footer p {
     color: var(--muted);
     font-size: 13px;
-    margin: 8px 0;
 }
 
-.footer-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin: 25px 0;
+/* =========================================
+   GENERAL BUTTONS AND LINKS
+========================================= */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
-.footer-links a {
-    text-decoration: none;
-    color: var(--white);
-    font-size: 13px;
+button {
+    font-family: inherit;
 }
 
-.footer-links a:hover {
-    color: var(--gold);
+a {
+    transition: color 0.3s, background 0.3s;
 }
 
-.copyright {
-    border-top: 1px solid var(--border);
-    padding-top: 20px;
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
 
-/* 8. MOBILE RESPONSIVENESS */
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
     .header {
         flex-wrap: wrap;
-        padding: 18px 5%;
     }
 
-    .logo h1 {
-        font-size: 18px;
+    .navigation {
+        gap: 18px;
+    }
+
+    .trust-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 15px 4%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 19px;
     }
 
     .crown {
@@ -411,90 +502,136 @@ body {
     }
 
     .navigation {
-        order: 3;
         width: 100%;
-        justify-content: space-between;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .account-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .login,
+    .join {
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 50px 15px 35px;
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .search-area {
+        flex-direction: column;
+    }
+
+    .search-area input,
+    .search-area select {
+        width: 100%;
+    }
+
+    .search-area button {
+        width: 100%;
+    }
+
+    .trust-section {
+        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
+        padding: 20px 4%;
+    }
+
+    .trust-item {
+        padding: 16px 8px;
+    }
+
+    .trust-item h3 {
+        font-size: 15px;
+    }
+
+    .trust-item p {
+        font-size: 12px;
+    }
+
+    .featured-section {
+        padding: 35px 4%;
+    }
+
+    .section-heading {
+        font-size: 27px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .profile-card {
+        gap: 14px;
+    }
+
+    .profile-placeholder {
+        min-height: 170px;
+    }
+
+    .profile-info h3 {
+        font-size: 19px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .navigation {
+        gap: 12px;
     }
 
     .navigation a {
         font-size: 12px;
     }
 
-    .account-buttons {
-        gap: 8px;
+    .hero h1 {
+        font-size: 30px;
     }
 
-    .hero {
-        min-height: 420px;
-        padding: 65px 6%;
-    }
-
-    .hero-description {
-        font-size: 14px;
-    }
-
-    .search-area {
-        flex-wrap: wrap;
-    }
-
-    .search-area input {
-        flex-basis: 100%;
-    }
-
-    .search-area select {
-        flex: 1;
-    }
-
-    .search-area button {
-        flex: 1;
-    }
-
-    .trust-section {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px 15px;
-        padding: 35px 5%;
-    }
-
-    .featured-section {
-        padding: 55px 5%;
-    }
-
-    .profile-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+    .profile-card {
+        gap: 10px;
     }
 
     .profile-placeholder {
-        height: 200px;
-    }
-
-    .section-heading h2 {
-        font-size: 27px;
-    }
-}
-
-
-/* 9. SMALL PHONES */
-
-@media (max-width: 420px) {
-
-    .profile-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .profile-placeholder {
-        height: 260px;
-    }
-
-    .section-heading {
-        align-items: start;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .account-buttons a {
-        font-size: 12px;
+        flex-basis: 35%;
     }
 
 }
